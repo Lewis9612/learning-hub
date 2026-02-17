@@ -1,0 +1,41 @@
+print("Welcome to the Daily Expense Tracker!")
+print('''
+Menu:
+1. Add a new expense
+2. View all expenses
+3. Calculate total and average expense
+4. Clear all expenses
+5. Exit''')
+expense = []
+a = 0
+while True:
+    x = input()
+    if x == "1":
+        y = float(input())
+        expense.append(y)
+        print("Expense added successfully!")
+    elif x == "2":
+        if expense == []:
+            print('No expenses recorded yet.')
+        elif expense != []:
+            print("Your expenses:")
+            for index, i in enumerate(expense, start=1):
+                print(f"{index}. {i}")
+    elif x == "3":
+        if expense == []:
+            print('No expenses recorded yet.')
+        elif expense != []:
+            for i in expense:
+                a += i
+            print(f'Total expense: {a}')
+            average = a / len(expense)
+            print(f"Average expense: {average}")
+    elif x == "4":
+        expense.clear()
+        print("All expenses cleared.")
+    elif x == "5":
+        print("Exiting the Daily Expense Tracker. Goodbye!")
+        break
+    else:
+        print('Invalid choice. Please try again.')
+    
